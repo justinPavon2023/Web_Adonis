@@ -1,0 +1,102 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\IEF1508LA\\OneDrive - UNI\\Escritorio\\WEB\\WEB\\MotoRepuestos\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F29ACB8C-A2B2-4C29-87C1-203E73A13701}|VentasWeb\\VentasWeb.csproj|C:\\Users\\IEF1508LA\\OneDrive - UNI\\Escritorio\\WEB\\WEB\\MotoRepuestos\\ventasweb\\views\\graficos\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F29ACB8C-A2B2-4C29-87C1-203E73A13701}|VentasWeb\\VentasWeb.csproj|solutionrelative:ventasweb\\views\\graficos\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E595A57-BC8C-470D-9EA1-287A9547F592}|CapaModelo\\CapaModelo.csproj|c:\\users\\ief1508la\\onedrive - uni\\escritorio\\web\\web\\motorepuestos\\capamodelo\\productoporcliente.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E595A57-BC8C-470D-9EA1-287A9547F592}|CapaModelo\\CapaModelo.csproj|solutionrelative:capamodelo\\productoporcliente.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F29ACB8C-A2B2-4C29-87C1-203E73A13701}|VentasWeb\\VentasWeb.csproj|C:\\Users\\IEF1508LA\\OneDrive - UNI\\Escritorio\\WEB\\WEB\\MotoRepuestos\\ventasweb\\controllers\\graficoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F29ACB8C-A2B2-4C29-87C1-203E73A13701}|VentasWeb\\VentasWeb.csproj|solutionrelative:ventasweb\\controllers\\graficoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E595A57-BC8C-470D-9EA1-287A9547F592}|CapaModelo\\CapaModelo.csproj|C:\\Users\\IEF1508LA\\OneDrive - UNI\\Escritorio\\WEB\\WEB\\MotoRepuestos\\capamodelo\\clientefrecuente.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E595A57-BC8C-470D-9EA1-287A9547F592}|CapaModelo\\CapaModelo.csproj|solutionrelative:capamodelo\\clientefrecuente.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AF114377-3AB3-455C-923F-66993DCB9235}|CapaDatos\\CapaDatos.csproj|C:\\Users\\IEF1508LA\\OneDrive - UNI\\Escritorio\\WEB\\WEB\\MotoRepuestos\\capadatos\\cd_reportes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AF114377-3AB3-455C-923F-66993DCB9235}|CapaDatos\\CapaDatos.csproj|solutionrelative:capadatos\\cd_reportes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\IEF1508LA\\OneDrive - UNI\\Escritorio\\WEB\\WEB\\MotoRepuestos\\VentasWeb\\Views\\Graficos\\Index.cshtml",
+              "RelativeDocumentMoniker": "VentasWeb\\Views\\Graficos\\Index.cshtml",
+              "ToolTip": "C:\\Users\\IEF1508LA\\OneDrive - UNI\\Escritorio\\WEB\\WEB\\MotoRepuestos\\VentasWeb\\Views\\Graficos\\Index.cshtml",
+              "RelativeToolTip": "VentasWeb\\Views\\Graficos\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-27T16:05:32.303Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ProductoPorCliente.cs",
+              "DocumentMoniker": "C:\\Users\\IEF1508LA\\OneDrive - UNI\\Escritorio\\WEB\\WEB\\MotoRepuestos\\CapaModelo\\ProductoPorCliente.cs",
+              "RelativeDocumentMoniker": "CapaModelo\\ProductoPorCliente.cs",
+              "ToolTip": "C:\\Users\\IEF1508LA\\OneDrive - UNI\\Escritorio\\WEB\\WEB\\MotoRepuestos\\CapaModelo\\ProductoPorCliente.cs",
+              "RelativeToolTip": "CapaModelo\\ProductoPorCliente.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-22T21:00:12.764Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ClienteFrecuente.cs",
+              "DocumentMoniker": "C:\\Users\\IEF1508LA\\OneDrive - UNI\\Escritorio\\WEB\\WEB\\MotoRepuestos\\CapaModelo\\ClienteFrecuente.cs",
+              "RelativeDocumentMoniker": "CapaModelo\\ClienteFrecuente.cs",
+              "ToolTip": "C:\\Users\\IEF1508LA\\OneDrive - UNI\\Escritorio\\WEB\\WEB\\MotoRepuestos\\CapaModelo\\ClienteFrecuente.cs",
+              "RelativeToolTip": "CapaModelo\\ClienteFrecuente.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-22T20:59:48.346Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "GraficosController.cs",
+              "DocumentMoniker": "C:\\Users\\IEF1508LA\\OneDrive - UNI\\Escritorio\\WEB\\WEB\\MotoRepuestos\\VentasWeb\\Controllers\\GraficosController.cs",
+              "RelativeDocumentMoniker": "VentasWeb\\Controllers\\GraficosController.cs",
+              "ToolTip": "C:\\Users\\IEF1508LA\\OneDrive - UNI\\Escritorio\\WEB\\WEB\\MotoRepuestos\\VentasWeb\\Controllers\\GraficosController.cs",
+              "RelativeToolTip": "VentasWeb\\Controllers\\GraficosController.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAA0wC8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-22T02:05:14.853Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CD_Reportes.cs",
+              "DocumentMoniker": "C:\\Users\\IEF1508LA\\OneDrive - UNI\\Escritorio\\WEB\\WEB\\MotoRepuestos\\CapaDatos\\CD_Reportes.cs",
+              "RelativeDocumentMoniker": "CapaDatos\\CD_Reportes.cs",
+              "ToolTip": "C:\\Users\\IEF1508LA\\OneDrive - UNI\\Escritorio\\WEB\\WEB\\MotoRepuestos\\CapaDatos\\CD_Reportes.cs",
+              "RelativeToolTip": "CapaDatos\\CD_Reportes.cs",
+              "ViewState": "AgIAAOkAAAAAAAAAAAAqwJ0AAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-22T02:03:22.997Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

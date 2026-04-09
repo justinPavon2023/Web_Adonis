@@ -1,0 +1,771 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var datos = ViewBag.DatosGrafico;
+    var clientes = ViewBag.ClientesFrecuentes;
+}
+
+<div class="dashboard">
+
+    <!-- TOP BAR -->
+    <div class="options-bar">
+        <div class="options-group">
+            <button id="btnProductos" class="opt-btn" aria-expanded="false" aria-controls="productosMenu">
+                Productos más vendidos <i class="fas fa-chevron-down"></i>
+            </button>
+
+            <div id="productosMenu" class="options-dropdown" aria-hidden="true" role="menu">
+                <button class="options-item" data-kind="productos" data-view="barra" role="menuitem">Gráfico de barra</button>
+                <button class="options-item" data-kind="productos" data-view="pastel" role="menuitem">Gráfico de pastel</button>
+            </div>
+        </div>
+
+        <div class="options-group">
+            <button id="btnClientes" class="opt-btn" aria-expanded="false" aria-controls="clientesMenu">
+                Clientes frecuentes <i class="fas fa-chevron-down"></i>
+            </button>
+
+            <div id="clientesMenu" class="options-dropdown" aria-hidden="true" role="menu">
+                <button class="options-item" data-kind="clientes" data-view="barra" role="menuitem">Clientes Frecuentes</button>
+                <button class="options-item" data-kind="clientes" data-view="pastel" role="menuitem">Porcentajes</button>
+            </div>
+        </div>
+
+        <!-- Nuevo: Ventas por Categoría -->
+        <div class="options-group">
+            <button id="btnCategorias" class="opt-btn" aria-expanded="false" aria-controls="categoriasMenu">
+                Ventas por Categoría <i class="fas fa-chevron-down"></i>
+            </button>
+
+            <div id="categoriasMenu" class="options-dropdown" aria-hidden="true" role="menu">
+                <button class="options-item" data-kind="categorias" data-view="resumen" role="menuitem">Cuadro de resumen</button>
+                <button class="options-item" data-kind="categorias" data-view="circular" role="menuitem">Grafico Circular</button>
+                <button class="options-item" data-kind="categorias" data-view="combinado" role="menuitem">Grafico Combinado</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- KPIs -->
+    <h1 class="welcome">¡¡Bienvenido!!</h1>
+
+    <div class="cards">
+        <div class="card">
+            <h4>Total Productos</h4>
+            <p id="totalProductos">0</p>
+        </div>
+
+        <div class="card">
+            <h4>Total Ventas</h4>
+            <p id="totalVentas">0</p>
+        </div>
+
+        <div class="card">
+            <h4>Producto Top</h4>
+            <p id="topProducto">-</p>
+        </div>
+    </div>
+
+    <!-- GRÁFICOS -->
+    <div class="grid">
+
+        <div class="chart-card" id="cardBar" style="display:none;">
+            <h3 id="chartTitle">Gráfico de barras</h3>
+            <div class="canvas-wrap">
+                <canvas id="graficoProductos"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card" id="cardDona" style="display:none;">
+            <h3 id="donaTitle">Gráfico de pastel</h3>
+            <div class="canvas-wrap donut-wrap">
+                <canvas id="graficoDona"></canvas>
+            </div>
+        </div>
+
+        <!-- Sección para mostrar Top5 clientes como gráficas de porcentaje individuales -->
+        <div class="chart-card" id="clientesPercentSection" style="display:none;">
+            <h3 id="percentHeader">Top 5 Clientes de la empresa</h3>
+            <div id="percentGrid" class="percent-grid" aria-live="polite"></div>
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+    :root {
+        --bg-1: #0f172a;
+        --bg-2: #020617;
+        --card: rgba(30,41,59,0.92);
+        --accentA: #06b6d4;
+        --accentB: #3b82f6;
+        --text: #e6eef8;
+    }
+
+    body {
+        background: linear-gradient(180deg, var(--bg-1), var(--bg-2));
+        color: var(--text);
+        font-family: 'Segoe UI', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    .dashboard {
+        padding: 18px;
+    }
+
+    .options-bar {
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .options-group {
+        position: relative;
+        z-index: 99999;
+    }
+
+    .opt-btn {
+        background: linear-gradient(90deg, var(--accentA), var(--accentB));
+        color: #fff;
+        border: none;
+        padding: 10px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+        font-weight: 700;
+        box-shadow: 0 8px 28px rgba(3,7,18,0.2);
+    }
+
+    .options-dropdown {
+        display: none;
+        background: linear-gradient(180deg, rgba(11,18,32,0.98), rgba(6,10,20,0.96));
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        border-radius: 10px;
+        padding: 6px 0;
+        min-width: 220px;
+        box-shadow: 0 18px 40px rgba(2,6,23,0.6);
+        backdrop-filter: blur(6px);
+        z-index: 99999;
+    }
+
+        .options-dropdown[aria-hidden="false"] {
+            display: block;
+        }
+
+    .options-item {
+        display: block;
+        padding: 10px 14px;
+        color: var(--text);
+        width: 100%;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        text-align: left;
+        font-weight: 700;
+    }
+
+        .options-item:hover, .options-item:focus {
+            background: rgba(255,255,255,0.03);
+            outline: none;
+        }
+
+    .welcome {
+        font-size: 22px;
+        margin: 6px 0 12px 0;
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .card {
+        background: var(--card);
+        padding: 14px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+        backdrop-filter: blur(6px);
+    }
+
+        .card h4 {
+            font-size: 12px;
+            color: #94a3b8;
+            margin: 0;
+        }
+
+        .card p {
+            font-size: 20px;
+            margin-top: 8px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+    .grid {
+        margin-top: 12px;
+        display: grid;
+        gap: 16px;
+    }
+
+    .chart-card {
+        background: rgba(6,8,20,0.9);
+        padding: 16px;
+        border-radius: 12px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .canvas-wrap {
+        width: 100%;
+        min-height: 380px;
+        height: 44vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .donut-wrap {
+        min-height: 320px;
+        height: 36vh;
+    }
+
+    /* grid para los percent charts (responsive) */
+    .percent-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 12px;
+        margin-top: 12px;
+    }
+
+    .percent-card {
+        background: rgba(10,13,22,0.7);
+        padding: 12px;
+        border-radius: 10px;
+        text-align: center;
+    }
+
+        .percent-card h4 {
+            font-size: 13px;
+            margin: 6px 0 10px 0;
+            color: #cfe6ff;
+        }
+
+        .percent-card p.top-product {
+            font-size: 12px;
+            color: #a9c2ff;
+            margin-top: 8px;
+            min-height: 30px;
+        }
+
+    canvas {
+        width: 100% !important;
+        height: 100% !important;
+        display: block;
+    }
+
+    /* Responsive: use @@media to avoid Razor parsing */
+    @@media (max-width: 1200px) {
+        .percent-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @@media (max-width: 900px) {
+        .cards {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .canvas-wrap {
+            min-height: 320px;
+            height: 40vh;
+        }
+
+        .donut-wrap {
+            height: 32vh;
+        }
+    }
+
+    @@media (max-width: 560px) {
+        .cards {
+            grid-template-columns: 1fr;
+        }
+
+        .percent-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .canvas-wrap {
+            min-height: 260px;
+            height: 36vh;
+        }
+
+        .donut-wrap {
+            height: 28vh;
+        }
+
+        .opt-btn {
+            padding: 8px 10px;
+            font-size: 14px;
+        }
+    }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js"></script>
+
+<script>
+(function () {
+    // Serializar datos desde Razor (fallback a array vacío)
+    var datosProductos = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(datos ?? new object[0]));
+    var datosClientes = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(clientes ?? new object[0]));
+
+    // Convertir a arrays seguros para productos
+    var prodNombres = Array.isArray(datosProductos) ? datosProductos.map(x => x.nombre || '') : [];
+    var prodCant = Array.isArray(datosProductos) ? datosProductos.map(x => { var v = parseInt(x.cantidad); return isNaN(v) ? 0 : v; }) : [];
+
+    // Convertir a arrays seguros para clientes (ahora incluyen idCliente y topProducto)
+    var cliItems = Array.isArray(datosClientes) ? datosClientes : [];
+    var cliNombres = cliItems.map(x => x.nombreCliente || x.Nombre || '');
+    var cliCant = cliItems.map(x => { var v = parseInt(x.cantidad); return isNaN(v) ? 0 : v; });
+    var cliIds = cliItems.map(x => x.idCliente || 0);
+    var cliTopProductos = cliItems.map(x => x.topProducto || '');
+
+    // Mostrar KPIs de productos (mantenemos como antes)
+    try {
+        document.getElementById("totalProductos").innerText = prodNombres.length;
+        document.getElementById("totalVentas").innerText = prodCant.reduce((a,b)=>a+b,0);
+        var maxIndex = prodCant.length ? prodCant.indexOf(Math.max(...prodCant)) : -1;
+        document.getElementById("topProducto").innerText = (maxIndex >= 0 ? prodNombres[maxIndex] : '-') || '-';
+    } catch (e) { /* safe */ }
+
+    // mejoras de nitidez HiDPI
+    if (window.Chart && Chart.defaults) Chart.defaults.devicePixelRatio = window.devicePixelRatio || 1;
+
+    function fixCanvasDPR(canvas) {
+        if (!canvas) return;
+        var dpr = window.devicePixelRatio || 1;
+        var rect = canvas.getBoundingClientRect();
+        var displayWidth = Math.round(rect.width);
+        var displayHeight = Math.round(rect.height);
+        if (canvas.width !== displayWidth * dpr || canvas.height !== displayHeight * dpr) {
+            canvas.width = displayWidth * dpr;
+            canvas.height = displayHeight * dpr;
+            canvas.style.width = displayWidth + 'px';
+            canvas.style.height = displayHeight + 'px';
+            var ctx = canvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            return ctx;
+        }
+        return canvas.getContext('2d');
+    }
+
+    // Dropdown logic
+    function setupDropdown(btnId, menuId) {
+        var btn = document.getElementById(btnId);
+        var menu = document.getElementById(menuId);
+        var open = false;
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            open = !open;
+            menu.setAttribute('aria-hidden', (!open).toString());
+            btn.setAttribute('aria-expanded', open.toString());
+            if (open) {
+                var first = menu.querySelector('.options-item');
+                if (first) first.focus();
+            }
+        });
+        document.addEventListener('click', function () {
+            if (open) {
+                open = false;
+                menu.setAttribute('aria-hidden', 'true');
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        });
+        // keyboard navigation handled globally later
+    }
+
+    setupDropdown('btnProductos', 'productosMenu');
+    setupDropdown('btnClientes', 'clientesMenu');
+    setupDropdown('btnCategorias', 'categoriasMenu'); // registro del nuevo dropdown
+
+    // Reutilizable: renderiza barra o dona con datos pasados
+    var chartBar = null;
+    var chartDona = null;
+    var clientePctCharts = []; // array para charts individuales
+    var currentClientIds = []; // para conocer id por barra
+    var currentTopProducts = [];
+
+    function shortLabel(label, maxLen = 18) {
+        label = label || '';
+        return label.length > maxLen ? label.substring(0, maxLen - 1) + '…' : label;
+    }
+
+    // Plugin para dibujar el producto top sobre cada barra (ya usado)
+    var topProductPlugin = {
+        id: 'topProductPlugin',
+        afterDatasetsDraw: function(chart, args, options) {
+            if (!options || !options.labels) return;
+            var ctx = chart.ctx;
+            ctx.save();
+            ctx.font = options.font || '12px sans-serif';
+            ctx.fillStyle = options.color || '#ffffff';
+            ctx.textAlign = 'center';
+            var meta = chart.getDatasetMeta(0);
+            meta.data.forEach(function(bar, i) {
+                var label = options.labels[i] || '';
+                var x = bar.x;
+                var y = bar.y - 8; // encima de la barra
+                ctx.fillText(label, x, y);
+            });
+            ctx.restore();
+        }
+    };
+    Chart.register(topProductPlugin);
+
+    // Plugin para dibujar porcentaje central en donuts individuales
+    var centerPercentPlugin = {
+        id: 'centerPercentPlugin',
+        afterDraw: function(chart) {
+            if (!chart.config.options.plugins.centerPercent) return;
+            var opts = chart.config.options.plugins.centerPercent;
+            var ctx = chart.ctx;
+            var width = chart.width, height = chart.height;
+            ctx.save();
+            var percent = opts.percentText || '';
+            ctx.font = opts.font || '18px sans-serif';
+            ctx.fillStyle = opts.color || '#ffffff';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(percent, width / 2, height / 2);
+            ctx.restore();
+        }
+    };
+    Chart.register(centerPercentPlugin);
+
+    function renderBarWithData(nombres, cantidades, topProducts, ids, title) {
+        document.getElementById('clientesPercentSection').style.display = 'none';
+        document.getElementById('cardDona').style.display = 'none';
+        document.getElementById('cardBar').style.display = 'block';
+        document.getElementById('chartTitle').innerText = title || 'Comparación';
+
+        var canvas = document.getElementById('graficoProductos');
+        fixCanvasDPR(canvas);
+
+        if (chartBar) { chartBar.destroy(); chartBar = null; }
+        if (!nombres.length) return;
+
+        currentClientIds = ids || [];
+        currentTopProducts = topProducts || [];
+
+        chartBar = new Chart(canvas, {
+            type: 'bar',
+            data: {
+                labels: nombres.map(l => shortLabel(l, 18)),
+                datasets: [{
+                    label: 'Compras',
+                    data: cantidades,
+                    backgroundColor: 'rgba(59,130,246,0.92)',
+                    borderRadius: 8,
+                    barPercentage: 0.72,
+                    categoryPercentage: 0.8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            title: function(items) {
+                                var idx = items[0].dataIndex;
+                                return nombres[idx] || '';
+                            },
+                            label: function(item) { return 'Unidades: ' + (item.parsed.y ?? item.parsed); },
+                            footer: function(items) {
+                                var idx = items[0].dataIndex;
+                                return 'Top producto: ' + (topProducts[idx] || '-');
+                            }
+                        }
+                    },
+                    topProductPlugin: {
+                        labels: topProducts.map(p => shortLabel(p, 20)),
+                        font: '12px sans-serif',
+                        color: '#e6eef8'
+                    }
+                },
+                scales: {
+                    x: { grid: { display: false }, ticks: { color: '#cbd5f5', maxRotation: 0, autoSkip: true, maxTicksLimit: 10 } },
+                    y: { beginAtZero: true, ticks: { color: '#cbd5f5' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+                },
+                onClick: function(evt, elements) {
+                    if (!elements.length) return;
+                    var el = elements[0];
+                    var idx = el.index;
+                    var clientId = (currentClientIds && currentClientIds[idx]) || 0;
+                    if (clientId) {
+                        // solicitar al servidor productos de ese cliente y mostrar donut
+                        fetch('/Graficos/GetProductosPorCliente?idCliente=' + encodeURIComponent(clientId))
+                        .then(r => r.json())
+                        .then(data => {
+                            var nombresP = Array.isArray(data) ? data.map(d => d.nombre) : [];
+                            var cantP = Array.isArray(data) ? data.map(d => parseInt(d.cantidad) || 0) : [];
+                            document.getElementById('donaTitle').innerText = 'Productos de ' + (nombres[idx] || 'cliente');
+                            renderDonaWithData(nombresP, cantP);
+                        })
+                        .catch(err => {
+                            alert('Error al obtener productos del cliente.');
+                            console.error(err);
+                        });
+                    }
+                }
+            }
+        });
+
+        setTimeout(() => chartBar.resize(), 50);
+    }
+
+    function renderDonaWithData(nombres, cantidades) {
+        document.getElementById('clientesPercentSection').style.display = 'none';
+        document.getElementById('cardBar').style.display = 'none';
+        document.getElementById('cardDona').style.display = 'block';
+
+        var canvas = document.getElementById('graficoDona');
+        fixCanvasDPR(canvas);
+
+        if (chartDona) { chartDona.destroy(); chartDona = null; }
+        if (!nombres.length) return;
+
+        var palette = ['#3b82f6','#6366f1','#8b5cf6','#06b6d4','#22c55e','#eab308','#f97316','#ef4444','#a78bfa','#60a5fa'];
+        chartDona = new Chart(canvas, {
+            type: 'doughnut',
+            data: {
+                labels: nombres.map(l => shortLabel(l, 18)),
+                datasets: [{
+                    data: cantidades,
+                    backgroundColor: nombres.map((_, i) => palette[i % palette.length]),
+                    hoverOffset: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { color: '#e6eef8' } },
+                    tooltip: {
+                        callbacks: {
+                            title: function(items) { return nombres[items[0].dataIndex] || ''; },
+                            label: function(item) {
+                                var value = item.parsed;
+                                var total = cantidades.reduce((a,b)=>a+b,0) || 1;
+                                var pct = ((value / total) * 100).toFixed(1);
+                                return 'Cantidad: ' + value + ' (' + pct + '%)';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        setTimeout(() => chartDona.resize(), 50);
+    }
+
+    // Render top5 clientes como gráficas individuales de porcentaje
+    function renderClientesPercentTop5(items) {
+        // items: array of objects with { idCliente, nombreCliente, cantidad, topProducto }
+        document.getElementById('cardBar').style.display = 'none';
+        document.getElementById('cardDona').style.display = 'none';
+        var section = document.getElementById('clientesPercentSection');
+        var grid = document.getElementById('percentGrid');
+
+        // limpiar anteriores charts
+        clientePctCharts.forEach(c => { try { c.destroy(); } catch (e) {} });
+        clientePctCharts = [];
+        grid.innerHTML = '';
+
+        if (!Array.isArray(items) || items.length === 0) {
+            section.style.display = 'none';
+            return;
+        }
+
+        // ordenamos por cantidad descendente y tomamos top 5
+        var sorted = items.slice().sort((a,b) => (parseInt(b.cantidad)||0) - (parseInt(a.cantidad)||0));
+        var top5 = sorted.slice(0,5);
+
+        // calcular total CONCENTRADO solo del Top5 (recalibrado)
+        var totalTop5 = top5.reduce((s,it) => s + (parseInt(it.cantidad)||0), 0) || 1;
+
+        // mostrar header
+        document.getElementById('percentHeader').innerText = 'Top 5 Clientes de la empresa';
+
+        // crear una card por cliente
+        top5.forEach(function(it, idx) {
+            var clienteNombre = it.nombreCliente || ('Cliente ' + (it.idCliente || idx+1));
+            var clienteCant = parseInt(it.cantidad) || 0;
+            var topProducto = it.topProducto || '-';
+            // contenedor
+            var card = document.createElement('div');
+            card.className = 'percent-card';
+
+            var h4 = document.createElement('h4');
+            h4.innerText = (idx+1) + '. ' + shortLabel(clienteNombre, 26);
+            card.appendChild(h4);
+
+            // canvas wrapper (fixed height)
+            var canvasWrap = document.createElement('div');
+            canvasWrap.style.minHeight = '150px';
+            canvasWrap.style.height = '150px';
+            canvasWrap.style.display = 'flex';
+            canvasWrap.style.alignItems = 'center';
+            canvasWrap.style.justifyContent = 'center';
+
+            var canvas = document.createElement('canvas');
+            var canvasId = 'clientePctCanvas' + idx;
+            canvas.id = canvasId;
+            canvasWrap.appendChild(canvas);
+            card.appendChild(canvasWrap);
+
+            // top product label
+            var pTop = document.createElement('p');
+            pTop.className = 'top-product';
+            pTop.innerText = 'Top producto: ' + shortLabel(topProducto, 26);
+            card.appendChild(pTop);
+
+            // percentage text under chart (now relative to Top5)
+            var pPct = document.createElement('p');
+            pPct.style.fontSize = '13px';
+            pPct.style.color = '#e6eef8';
+            var pctValue = ((clienteCant / totalTop5) * 100).toFixed(1);
+            pPct.innerText = pctValue + '% del Top 5';
+            card.appendChild(pPct);
+
+            grid.appendChild(card);
+
+            // render chart
+            fixCanvasDPR(canvas);
+
+            var palette = ['#06b6d4','#3b82f6','#8b5cf6','#06b6d4','#22c55e','#eab308','#f97316','#ef4444','#a78bfa','#60a5fa'];
+            var color = palette[idx % palette.length];
+            var otherColor = 'rgba(255,255,255,0.06)';
+            // ahora el donut compara cliente vs suma del resto del TOP5 (no toda la empresa)
+            var data = [clienteCant, Math.max(0, totalTop5 - clienteCant)];
+
+            var chart = new Chart(canvas, {
+                type: 'doughnut',
+                data: {
+                    labels: [shortLabel(clienteNombre, 14), 'Resto Top5'],
+                    datasets: [{
+                        data: data,
+                        backgroundColor: [color, otherColor],
+                        hoverOffset: 6,
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '72%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    var val = context.parsed;
+                                    var total = (data[0] + data[1]) || 1;
+                                    var pct = ((val / total) * 100).toFixed(1);
+                                    return context.label + ': ' + val + ' (' + pct + '%)';
+                                }
+                            }
+                        },
+                        centerPercent: {
+                            percentText: ((clienteCant / totalTop5) * 100).toFixed(1) + '%',
+                            font: '18px sans-serif',
+                            color: '#ffffff'
+                        }
+                    }
+                }
+            });
+
+            clientePctCharts.push(chart);
+        });
+
+        section.style.display = 'block';
+        // pequeño retraso para recalcular tamaño correcto
+        setTimeout(function() {
+            clientePctCharts.forEach(c => { try { c.resize(); } catch (e) {} });
+        }, 80);
+    }
+
+    // Map clicks for all options-items (both productos and clientes)
+    document.querySelectorAll('.options-item').forEach(function(btn) {
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var kind = btn.dataset.kind; // 'productos' or 'clientes' or 'categorias'
+            var view = btn.dataset.view; // 'barra' or 'pastel' or other
+            // close respective menus
+            document.getElementById('productosMenu').setAttribute('aria-hidden', 'true');
+            document.getElementById('clientesMenu').setAttribute('aria-hidden', 'true');
+            document.getElementById('categoriasMenu') && document.getElementById('categoriasMenu').setAttribute('aria-hidden', 'true');
+            document.getElementById('btnProductos').setAttribute('aria-expanded', 'false');
+            document.getElementById('btnClientes').setAttribute('aria-expanded', 'false');
+            document.getElementById('btnCategorias') && document.getElementById('btnCategorias').setAttribute('aria-expanded', 'false');
+
+            if (kind === 'productos') {
+                if (view === 'barra') renderBarWithData(prodNombres, prodCant, [], [], 'Productos más vendidos');
+                else renderDonaWithData(prodNombres, prodCant);
+            } else if (kind === 'clientes') {
+                if (!cliNombres.length) {
+                    alert('No hay datos de clientes frecuentes. Añade ViewBag.ClientesFrecuentes desde el controlador.');
+                    return;
+                }
+                if (view === 'barra') {
+                    // mostrar comparación de clientes; las etiquetas topProduct aparecerán en cima
+                    renderBarWithData(cliNombres, cliCant, cliTopProductos, cliIds, 'Clientes frecuentes');
+                } else {
+                    // 'pastel' -> mostrar Top5 clientes en gráficas individuales de porcentaje
+                    renderClientesPercentTop5(cliItems);
+                }
+            } else if (kind === 'categorias') {
+                // comportamiento por defecto seguro: avisar que falta implementar fuente de datos
+                alert('Funcionalidad "Ventas por Categoría" pendiente: implementa ViewBag.VentasPorCategoria o un endpoint para poblar los datos.');
+                return;
+            }
+            // smooth scroll to charts
+            setTimeout(function () {
+                var el;
+                if (kind === 'clientes' && view === 'pastel') el = document.getElementById('clientesPercentSection');
+                else el = document.getElementById(view === 'barra' ? 'cardBar' : 'cardDona');
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 120);
+        });
+    });
+
+    // keyboard navigation for menus
+    document.querySelectorAll('.options-dropdown').forEach(function(menu) {
+        menu.addEventListener('keydown', function (e) {
+            var focusable = Array.from(menu.querySelectorAll('.options-item'));
+            var idx = focusable.indexOf(document.activeElement);
+            if (e.key === 'ArrowDown') { e.preventDefault(); focusable[(idx + 1) % focusable.length].focus(); }
+            if (e.key === 'ArrowUp') { e.preventDefault(); focusable[(idx - 1 + focusable.length) % focusable.length].focus(); }
+            if (e.key === 'Escape') { menu.setAttribute('aria-hidden', 'true'); }
+        });
+    });
+
+    // resize: adjust DPR and redraw if visible
+    window.addEventListener('resize', function () {
+        if (chartBar) { fixCanvasDPR(document.getElementById('graficoProductos')); chartBar.resize(); }
+        if (chartDona) { fixCanvasDPR(document.getElementById('graficoDona')); chartDona.resize(); }
+        clientePctCharts.forEach(function(c) {
+            try { fixCanvasDPR(c.canvas); c.resize(); } catch(e){}
+        });
+    });
+
+    // opcional: mostrar por defecto gráfico de productos en barra
+    // renderBarWithData(prodNombres, prodCant, [], [], 'Productos más vendidos');
+
+})();
+</script>

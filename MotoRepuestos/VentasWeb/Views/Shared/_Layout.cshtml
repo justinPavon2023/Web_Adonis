@@ -1,0 +1,407 @@
+﻿@using VentasWeb.Helpers
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Expires" content="0">
+    <meta http-equiv="Last-Modified" content="0">
+    <meta http-equiv="Cache-Control" content="no-cache, mustrevalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <title>PyW Motorepuestos</title>
+
+    <script>
+        var temaGuardado = localStorage.getItem('temaPyW');
+        if (temaGuardado === 'dark' || temaGuardado === null) {
+            document.documentElement.classList.add('dark-mode');
+        }
+    </script>
+
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    @Styles.Render("~/Content/PluginsCSS")
+    @RenderSection("estilos", required: false)
+
+    <style>
+        .navbar-custom {
+            background: linear-gradient(135deg, #008b96, #006b74);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            padding: 10px 20px;
+        }
+
+            .navbar-custom .navbar-brand img {
+                transition: all 0.3s ease-in-out;
+                border-radius: 25px;
+                cursor: pointer;
+                background-color: rgba(255,255,255,0.1);
+                padding: 2px;
+            }
+
+                .navbar-custom .navbar-brand img:hover {
+                    transform: scale(1.05);
+                    box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+                    background-color: rgba(255,255,255,0.2);
+                }
+
+            .navbar-custom .nav-link {
+                color: #ffffff !important;
+                font-weight: 600;
+                transition: all 0.3s ease;
+                border-radius: 8px;
+                margin: 0 4px;
+                padding: 8px 16px !important;
+            }
+
+                .navbar-custom .nav-link:hover,
+                .navbar-custom .nav-item.active .nav-link {
+                    background-color: rgba(255, 255, 255, 0.2);
+                    transform: translateY(-2px);
+                }
+
+        /* Botón de Salir */
+        .btn-salir {
+            background-color: #ff4757;
+            border-radius: 20px !important;
+            padding: 8px 24px !important;
+            box-shadow: 0 4px 6px rgba(255, 71, 87, 0.3);
+        }
+
+            .btn-salir:hover {
+                background-color: #ff6b81;
+                transform: translateY(-2px);
+                box-shadow: 0 6px 12px rgba(255, 71, 87, 0.4);
+            }
+
+        .container-fluid .btn-primary,
+        .container-fluid .btn-success {
+            background-color: #008b96;
+            border-color: #008b96;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 139, 150, 0.2);
+            color: white;
+        }
+
+            .container-fluid .btn-primary:hover,
+            .container-fluid .btn-primary:focus,
+            .container-fluid .btn-success:hover,
+            .container-fluid .btn-success:focus {
+                background-color: #006b74;
+                border-color: #006b74;
+                transform: translateY(-2px);
+                box-shadow: 0 6px 12px rgba(0, 139, 150, 0.3);
+                color: white;
+            }
+
+        .container-fluid .card {
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 139, 150, 0.1);
+        }
+
+        .container-fluid .card-header {
+            background-color: rgba(0, 139, 150, 0.05);
+            border-bottom: 1px solid rgba(0, 139, 150, 0.1);
+            color: #006b74;
+            font-weight: bold;
+        }
+
+        .container-fluid .form-control:focus,
+        .container-fluid select:focus,
+        .container-fluid textarea:focus,
+        .dataTables_wrapper .dataTables_filter input:focus,
+        .dataTables_wrapper .dataTables_length select:focus {
+            border-color: #008b96;
+            box-shadow: 0 0 0 0.2rem rgba(0, 139, 150, 0.25);
+        }
+
+        .dataTables_wrapper .page-item.active .page-link {
+            background-color: #008b96;
+            border-color: #008b96;
+        }
+
+        .dataTables_wrapper .page-item .page-link {
+            color: #008b96;
+            transition: all 0.2s;
+        }
+
+            .dataTables_wrapper .page-item .page-link:hover {
+                color: #006b74;
+                background-color: rgba(0, 139, 150, 0.1);
+            }
+
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f4f4f4;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #008b96;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            background-clip: content-box;
+        }
+
+            ::-webkit-scrollbar-thumb:hover {
+                background-color: #006b74;
+            }
+
+        /* ========================================= */
+        /* MODO OSCURO PREMIUM                       */
+        /* ========================================= */
+        html.dark-mode body {
+            background-color: #0f171e !important;
+            color: #e4e6eb !important;
+        }
+
+        html.dark-mode .navbar-custom {
+            background: linear-gradient(135deg, #162430, #0a1116) !important;
+            border-bottom: 1px solid #233240;
+        }
+
+        html.dark-mode ::-webkit-scrollbar-track {
+            background: #0f171e;
+        }
+
+        /* ----- CORRECCIÓN DE TABLAS EN MODO OSCURO ----- */
+        html.dark-mode table,
+        html.dark-mode .table {
+            background-color: #1a252f !important;
+            color: #e4e6eb !important;
+        }
+
+            html.dark-mode .table th,
+            html.dark-mode .table td {
+                border-color: #233240 !important;
+                color: #e4e6eb !important;
+            }
+
+            /* Color base para todas las filas */
+            html.dark-mode .table tbody tr {
+                background-color: #1a252f !important;
+            }
+
+        /* Color para filas alternas (Solución al problema de las rayas blancas) */
+        html.dark-mode .table-striped tbody tr:nth-of-type(odd) {
+            background-color: #233240 !important;
+        }
+
+        /* Color al pasar el mouse (hover) */
+        html.dark-mode .table-hover tbody tr:hover {
+            background-color: rgba(0, 139, 150, 0.15) !important;
+        }
+
+        /* Textos inferiores de DataTables (Mostrando 1 a 10...) */
+        html.dark-mode .dataTables_wrapper .dataTables_info,
+        html.dark-mode .dataTables_wrapper .dataTables_length,
+        html.dark-mode .dataTables_wrapper .dataTables_filter {
+            color: #a4b0be !important;
+        }
+        /* ------------------------------------------------ */
+
+        html.dark-mode input,
+        html.dark-mode select,
+        html.dark-mode textarea,
+        html.dark-mode .form-control {
+            background-color: #233240 !important;
+            color: #ffffff !important;
+            border: 1px solid #304456 !important;
+        }
+
+            html.dark-mode input:focus,
+            html.dark-mode select:focus,
+            html.dark-mode textarea:focus,
+            html.dark-mode .form-control:focus {
+                border-color: #008b96 !important;
+                background-color: #1a252f !important;
+            }
+
+        html.dark-mode .card,
+        html.dark-mode .panel {
+            background-color: #1a252f !important;
+            border-color: #233240 !important;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
+        }
+
+        html.dark-mode .card-header {
+            background-color: #233240 !important;
+            color: #00b1bf !important;
+            border-bottom: 1px solid #304456 !important;
+        }
+
+        html.dark-mode .modal-content {
+            background-color: #1a252f !important;
+            color: #e4e6eb;
+            border: 1px solid #304456;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        html.dark-mode .modal-header {
+            border-bottom: 1px solid #233240;
+            background-color: #233240 !important;
+        }
+
+        html.dark-mode .modal-footer {
+            border-top: 1px solid #233240;
+            background-color: #233240 !important;
+        }
+
+        html.dark-mode .btn-secondary {
+            background-color: #304456;
+            border-color: #304456;
+            color: #e4e6eb;
+        }
+
+            html.dark-mode .btn-secondary:hover {
+                background-color: #3f586f;
+                border-color: #3f586f;
+            }
+
+        html.dark-mode hr {
+            border-top-color: #233240;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-icon-top navbar-expand-lg navbar-dark navbar-custom">
+        <a class="navbar-brand" href="#" onclick="modoOscuro(); return false;" title="Haz clic para cambiar entre Día/Noche">
+            <img src="@Url.Content("~/Imagenes/pyw.png")" width="110" height="45" alt="logo">
+        </a>
+
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item">
+                    <a class="nav-link" name="Home" href="@Url.Action("Index", "Home")">
+                        <i class="fas fa-home"></i> Inicio
+                    </a>
+                </li>
+
+                @Html.ActionLinkAllow()
+
+                <li class="nav-item">
+                    <a class="nav-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=kevinadonismairena56@gmail.com&su=Contacto&body=Hola Kevin," target="_blank">
+                        <i class="fas fa-hands-helping"></i> Acerca de
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" name="Graficos" href="@Url.Action("Index", "Graficos")">
+                        <i class="fas fa-chart-bar"></i> Apartado Gráficos
+                    </a>
+                </li>
+            </ul>
+
+            <ul class="nav navbar-nav ml-auto align-items-center">
+                <li class="nav-item">
+                    <a href="@Url.Action("Salir", "Home")" class="nav-link btn-salir">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span><strong>Salir</strong></span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - PyW Motorepuestos</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/Content/PluginsJS")
+
+    <script type="text/javascript">
+        $.extend({ MisUrls: { url: {}, urls: function (a) { $.extend($.MisUrls.url, a); } } });
+
+        //CONTROLADORES
+        $.MisUrls.urls({ _ObtenerRoles: '@Url.Action("Obtener", "Rol")' });
+        $.MisUrls.urls({ _GuardarRol: '@Url.Action("Guardar", "Rol")' });
+        $.MisUrls.urls({ _EliminarRol: '@Url.Action("Eliminar", "Rol")' });
+        $.MisUrls.urls({ _ObtenerPermisos: '@Url.Action("Obtener", "Permisos")' });
+        $.MisUrls.urls({ _GuardarPermisos: '@Url.Action("Guardar", "Permisos")' });
+        $.MisUrls.urls({ _ObtenerUsuarios: '@Url.Action("Obtener", "Usuario")' });
+        $.MisUrls.urls({ _GuardarUsuario: '@Url.Action("Guardar", "Usuario")' });
+        $.MisUrls.urls({ _EliminarUsuario: '@Url.Action("Eliminar", "Usuario")' });
+        $.MisUrls.urls({ _ObtenerProveedores: '@Url.Action("Obtener", "Proveedor")' });
+        $.MisUrls.urls({ _GuardarProveedor: '@Url.Action("Guardar", "Proveedor")' });
+        $.MisUrls.urls({ _EliminarProveedor: '@Url.Action("Eliminar", "Proveedor")' });
+        $.MisUrls.urls({ _ObtenerCategorias: '@Url.Action("Obtener", "Categoria")' });
+        $.MisUrls.urls({ _GuardarCategoria: '@Url.Action("Guardar", "Categoria")' });
+        $.MisUrls.urls({ _EliminarCategoria: '@Url.Action("Eliminar", "Categoria")' });
+        $.MisUrls.urls({ _ObtenerProductos: '@Url.Action("Obtener", "Producto")' });
+        $.MisUrls.urls({ _ObtenerProductosPorTienda: '@Url.Action("ObtenerPorTienda", "Producto")' });
+        $.MisUrls.urls({ _GuardarProducto: '@Url.Action("Guardar", "Producto")' });
+        $.MisUrls.urls({ _EliminarProducto: '@Url.Action("Eliminar", "Producto")' });
+        $.MisUrls.urls({ _ObtenerAsignaciones: '@Url.Action("ObtenerAsignaciones", "Producto")' });
+        $.MisUrls.urls({ _RegistrarProductoTienda: '@Url.Action("RegistrarProductoTienda", "Producto")' });
+        $.MisUrls.urls({ _ModificarProductoTienda: '@Url.Action("ModificarProductoTienda", "Producto")' });
+        $.MisUrls.urls({ _EliminarProductoTienda: '@Url.Action("EliminarProductoTienda", "Producto")' });
+        $.MisUrls.urls({ _ObtenerTiendas: '@Url.Action("Obtener", "Tienda")' });
+        $.MisUrls.urls({ _GuardarTienda: '@Url.Action("Guardar", "Tienda")' });
+        $.MisUrls.urls({ _EliminarTienda: '@Url.Action("Eliminar", "Tienda")' });
+        $.MisUrls.urls({ _ObtenerCompras: '@Url.Action("Obtener", "Compra")' });
+        $.MisUrls.urls({ _GuardarCompra: '@Url.Action("Guardar", "Compra")' });
+        $.MisUrls.urls({ _DocumentoCompra: '@Url.Action("Documento", "Compra")' });
+        $.MisUrls.urls({ _ObtenerUsuario: '@Url.Action("ObtenerUsuario", "Venta")' });
+        $.MisUrls.urls({ _ObtenerProductoStockPorTienda: '@Url.Action("ObtenerProductoPorTienda", "Venta")' });
+        $.MisUrls.urls({ _ControlarStockProducto: '@Url.Action("ControlarStock", "Venta")' });
+        $.MisUrls.urls({ _RegistrarVenta: '@Url.Action("Guardar", "Venta")' });
+        $.MisUrls.urls({ _DocumentoVenta: '@Url.Action("Documento", "Venta")' });
+        $.MisUrls.urls({ _ObtenerVentas: '@Url.Action("Obtener", "Venta")' });
+        $.MisUrls.urls({ _ObtenerReporteProducto :'@Url.Action("ObtenerProducto", "Reporte")' });
+        $.MisUrls.urls({ _ObtenerReporteVenta :'@Url.Action("ObtenerVenta", "Reporte")' });
+        $.MisUrls.urls({ _ObtenerClientes: '@Url.Action("Obtener", "Cliente")' });
+        $.MisUrls.urls({ _GuardarCliente: '@Url.Action("Guardar", "Cliente")' });
+        $.MisUrls.urls({ _EliminarCliente: '@Url.Action("Eliminar", "Cliente")' });
+        $.MisUrls.urls({ Url_datatable_spanish: '@Url.Content("~/content/plugins/datatables/js/datatable_spanish.json")' });
+    </script>
+
+    <script>
+        function activarMenu(menuactivo) {
+            var ul = $("ul.navbar-nav");
+            ul.find("li.nav-item").each(function (i, li) {
+                var a;
+                if ($(li).find("div.dropdown-menu").length != 0) {
+                    var div = $($(li).find("div.dropdown-menu"))
+                    div.find("a.dropdown-item").each(function (x, tagA) {
+                        if ($(tagA).attr("name") == menuactivo) {
+                            $(li).addClass("active");
+                            return false;
+                        }
+                    })
+                } else {
+                    a = $(li).find("a.nav-link");
+                    if ($(a).attr("name") == menuactivo) {
+                        $(li).addClass("active");
+                        return false;
+                    }
+                }
+            });
+        }
+
+        function modoOscuro() {
+            document.documentElement.classList.toggle("dark-mode");
+
+            if (document.documentElement.classList.contains("dark-mode")) {
+                localStorage.setItem("temaPyW", "dark");
+            } else {
+                localStorage.setItem("temaPyW", "light");
+            }
+        }
+    </script>
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>

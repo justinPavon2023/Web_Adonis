@@ -1,0 +1,9 @@
+﻿span.error {
+    color: red;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+.drop-menu {
+    box-shadow: 7px 7px 0px #6f6f6f
+}

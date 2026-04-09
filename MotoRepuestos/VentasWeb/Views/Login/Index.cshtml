@@ -1,0 +1,1150 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acceso Seguro | PyW Motorepuestos</title>
+    @Styles.Render("~/Content/css")
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========================================= */
+        /* VARIABLES GLOBALES Y PALETA DEL DASHBOARD */
+        /* ========================================= */
+        :root {
+            --color-primario: #008b96;
+            --color-primario-hover: #00b1bf;
+            --color-secundario-oscuro: #123d45;
+            --color-error: #ff4757;
+            --text-light: #f5f6fa;
+            --text-muted: #a4b0be;
+            --glass-bg: linear-gradient(135deg, rgba(18, 61, 69, 0.8) 0%, rgba(9, 30, 35, 0.9) 100%);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-border-top: rgba(0, 139, 150, 0.6);
+            --transicion-fluida: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-light);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #0f0f0f;
+            position: relative;
+        }
+
+        /* ========================================= */
+        /* VIDEOS DE FONDO                           */
+        /* ========================================= */
+        .video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .bg-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+        }
+
+        #bg-video-1 {
+            opacity: 0.6;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(9, 30, 35, 0.85) 0%, rgba(0, 139, 150, 0.2) 100%);
+            z-index: -1;
+        }
+
+        /* ========================================= */
+        /* HEADER (ARRIBA A LA IZQUIERDA)            */
+        /* ========================================= */
+        .header-brand {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 10;
+        }
+
+        .logo-circulo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border: 2px solid var(--color-primario);
+            transition: var(--transicion-fluida);
+        }
+
+            .logo-circulo:hover {
+                transform: scale(1.1) rotate(5deg);
+                box-shadow: 0 6px 20px rgba(0, 139, 150, 0.6);
+            }
+
+            .logo-circulo img {
+                width: 70%;
+                height: 70%;
+                object-fit: contain;
+            }
+
+        .brand-text {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-light);
+            line-height: 1.3;
+            border-left: 3px solid var(--color-primario);
+            padding-left: 12px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+            .brand-text span {
+                color: var(--color-primario);
+                font-weight: 700;
+                font-size: 16px;
+            }
+
+        /* ========================================= */
+        /* CONTENEDOR FLOTANTE Y TARJETA GLASS       */
+        /* ========================================= */
+        #contenedorFlotante {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            transition: transform 4s ease-in-out;
+            position: relative;
+        }
+
+        .glow-efecto {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: var(--color-primario);
+            filter: blur(120px);
+            opacity: 0.3;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            transition: opacity 3s ease-in-out, transform 3s ease-in-out;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-top: 1px solid var(--glass-border-top);
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), inset 0 2px 15px rgba(255,255,255,0.05);
+            width: 100%;
+            max-width: 480px;
+            padding: 50px 45px;
+            position: relative;
+            overflow: hidden;
+            transition: box-shadow 0.4s ease;
+        }
+
+            .glass-card:hover {
+                box-shadow: 0 35px 70px rgba(0, 0, 0, 0.8), inset 0 2px 20px rgba(0, 139, 150, 0.3);
+            }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-primario), #005a62);
+            margin: 0 auto 20px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            color: #fff;
+            box-shadow: 0 10px 25px rgba(0, 139, 150, 0.5);
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .form-header h2 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .form-header p {
+            color: var(--color-primario);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* ========================================= */
+        /* INPUTS PREMIUM                            */
+        /* ========================================= */
+        .input-group {
+            position: relative;
+            margin-bottom: 22px;
+        }
+
+            .input-group input {
+                width: 100%;
+                padding: 18px 50px;
+                background: rgba(0, 0, 0, 0.25);
+                border: 1px solid rgba(255, 255, 255, 0.05);
+                border-radius: 12px;
+                color: var(--text-light);
+                font-size: 15px;
+                transition: var(--transicion-fluida);
+                box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+            }
+
+                .input-group input::placeholder {
+                    color: rgba(255, 255, 255, 0.3);
+                    transition: var(--transicion-fluida);
+                }
+
+                .input-group input:focus {
+                    outline: none;
+                    border-color: var(--color-primario);
+                    background: rgba(0, 139, 150, 0.05);
+                    box-shadow: inset 0 2px 5px rgba(0,0,0,0.2), 0 0 20px rgba(0, 139, 150, 0.3);
+                    transform: scale(1.02);
+                }
+
+                    .input-group input:focus::placeholder {
+                        opacity: 0;
+                        transform: translateX(10px);
+                    }
+
+        .icon-left {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 18px;
+            transition: var(--transicion-fluida);
+        }
+
+        .input-group input:focus + .icon-left {
+            color: var(--color-primario);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 18px;
+            transition: var(--transicion-fluida);
+        }
+
+            .toggle-password:hover {
+                color: var(--color-primario);
+                transform: translateY(-50%) scale(1.2);
+            }
+
+        .input-error input {
+            border-color: var(--color-error) !important;
+            background: rgba(255, 71, 87, 0.08) !important;
+        }
+
+        .input-error .icon-left {
+            color: var(--color-error) !important;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+            .form-options label {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                cursor: pointer;
+                transition: color 0.3s;
+            }
+
+                .form-options label:hover {
+                    color: #fff;
+                }
+
+            .form-options input[type="checkbox"] {
+                accent-color: var(--color-primario);
+                cursor: pointer;
+                width: 15px;
+                height: 15px;
+            }
+
+            .form-options a {
+                color: var(--text-muted);
+                text-decoration: none;
+                transition: 0.3s ease;
+            }
+
+                .form-options a:hover {
+                    color: var(--color-primario-hover);
+                    text-decoration: underline;
+                }
+
+        /* ========================================= */
+        /* BOTÓN CON EFECTO DE LUZ                   */
+        /* ========================================= */
+        .btn-auth {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(90deg, var(--color-primario), #00b1bf, var(--color-primario));
+            background-size: 200% auto;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            align-items: center;
+            transition: 0.5s;
+        }
+
+            .btn-auth:hover {
+                background-position: right center;
+                transform: translateY(-4px) scale(1.01);
+                box-shadow: 0 10px 25px rgba(0, 139, 150, 0.5);
+                letter-spacing: 1px;
+            }
+
+            .btn-auth:active {
+                transform: translateY(2px) scale(0.98);
+                box-shadow: 0 5px 15px rgba(0, 139, 150, 0.3);
+            }
+
+            .btn-auth:disabled {
+                background: #576574;
+                cursor: not-allowed;
+                opacity: 0.7;
+                transform: none;
+                box-shadow: none;
+                letter-spacing: normal;
+            }
+
+            .btn-auth i {
+                transition: var(--transicion-fluida);
+            }
+
+            .btn-auth:hover i {
+                transform: translateX(5px);
+            }
+
+        /* ========================================= */
+        /* WIDGET CALENDARIO / RELOJ (ESQUINA INF DER) */
+        /* ========================================= */
+        .widget-reloj-container {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .reloj-btn {
+            background: rgba(18, 61, 69, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 139, 150, 0.4);
+            border-radius: 30px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transition: var(--transicion-fluida);
+            color: #fff;
+            font-weight: 500;
+        }
+
+            .reloj-btn:hover {
+                background: rgba(0, 139, 150, 0.8);
+                transform: translateY(-3px);
+            }
+
+            .reloj-btn i {
+                color: var(--color-primario);
+                transition: 0.3s;
+            }
+
+            .reloj-btn:hover i {
+                color: #fff;
+            }
+
+        .hora-display {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .fecha-display {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Panel del Calendario Desplegable */
+        .calendario-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 20px;
+            width: 300px;
+            margin-bottom: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            opacity: 0;
+            transform: translateY(20px) scale(0.95);
+            pointer-events: none;
+            transition: var(--transicion-fluida);
+            transform-origin: bottom right;
+        }
+
+            .calendario-panel.abierto {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                pointer-events: auto;
+            }
+
+        .cal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cal-mes-anio {
+            font-weight: 600;
+            font-size: 15px;
+            color: #fff;
+            text-transform: capitalize;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+            .cal-mes-anio:hover {
+                background: rgba(255, 255, 255, 0.1);
+            }
+
+            .cal-mes-anio i {
+                font-size: 10px;
+                margin-left: 5px;
+                transition: transform 0.3s;
+            }
+
+            .cal-mes-anio.activo i {
+                transform: rotate(180deg);
+            }
+
+        .cal-nav-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+            padding: 5px;
+        }
+
+            .cal-nav-btn:hover {
+                color: var(--color-primario);
+            }
+
+        /* Vistas de días y selector rápido */
+        .cal-vista-dias {
+            display: block;
+        }
+
+        .cal-dias-semana {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            text-align: center;
+        }
+
+        .cal-dia {
+            padding: 6px 0;
+            font-size: 13px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transicion-fluida);
+            color: var(--text-light);
+            border: 1px solid transparent;
+        }
+
+            .cal-dia:hover:not(.vacio) {
+                background: rgba(0, 139, 150, 0.2);
+                border-color: rgba(0, 139, 150, 0.5);
+            }
+
+            .cal-dia.hoy {
+                background: var(--color-primario);
+                color: #fff;
+                font-weight: 700;
+                box-shadow: 0 3px 10px rgba(0, 139, 150, 0.4);
+            }
+
+            .cal-dia.marcado {
+                border: 2px solid var(--color-primario-hover);
+                background: rgba(0, 177, 191, 0.15);
+                color: #fff;
+            }
+
+            .cal-dia.vacio {
+                cursor: default;
+            }
+
+        /* Vista Selector (Oculta por defecto, empuja el alto al mostrarse) */
+        .cal-vista-selector {
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+            padding-top: 5px;
+        }
+
+        .selector-header {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: -5px;
+        }
+
+        /* Matriz de meses 4x3 para aprovechar espacio horizontal */
+        .selector-meses {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .mes-btn {
+            background: rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-light);
+            padding: 10px 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+            .mes-btn:hover, .mes-btn.seleccionado {
+                background: var(--color-primario);
+                border-color: var(--color-primario);
+                color: white;
+            }
+
+        .selector-anio {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+            padding: 5px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .anio-input {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: center;
+            width: 80px;
+            outline: none;
+        }
+
+            .anio-input::-webkit-outer-spin-button, .anio-input::-webkit-inner-spin-button {
+                -webkit-appearance: none;
+                margin: 0;
+            }
+
+        .anio-btn {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            padding: 8px 15px;
+            transition: 0.3s;
+            font-size: 16px;
+        }
+
+            .anio-btn:hover {
+                color: var(--color-primario);
+            }
+
+        .btn-aplicar-fecha {
+            background: var(--color-primario);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 5px;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+            .btn-aplicar-fecha:hover {
+                background: var(--color-primario-hover);
+            }
+
+        /* ========================================= */
+        /* ALERTAS Y BLOQUEO                         */
+        /* ========================================= */
+        .alerta-peligro {
+            background: rgba(255, 71, 87, 0.15);
+            border: 1px solid var(--color-error);
+            color: #ff6b81;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 25px;
+            font-size: 13px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transicion-fluida);
+        }
+
+        .bloqueo-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(18, 61, 69, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            text-align: center;
+            border-radius: 20px;
+            transform: scale(1.05);
+        }
+
+            .bloqueo-overlay.activo {
+                opacity: 1;
+                pointer-events: auto;
+                transform: scale(1);
+            }
+
+        .lock-icon {
+            font-size: 55px;
+            color: var(--color-error);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .lock-text {
+            font-weight: 700;
+            font-size: 26px;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .lock-timer {
+            font-size: 35px;
+            font-weight: 700;
+            color: var(--color-error);
+            margin-top: 15px;
+        }
+
+        /* ========================================= */
+        /* ANIMACIONES ENTRADA                       */
+        /* ========================================= */
+        .transition-element {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+            .transition-element.show {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        .delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        .delay-5 {
+            transition-delay: 0.5s;
+        }
+
+        .footer-text {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+            width: 100%;
+            font-size: 12px;
+            color: var(--text-muted);
+            z-index: 5;
+        }
+
+            .footer-text a {
+                color: var(--color-primario);
+                text-decoration: none;
+                transition: 0.3s;
+            }
+
+                .footer-text a:hover {
+                    color: var(--color-primario-hover);
+                    letter-spacing: 0.5px;
+                }
+    </style>
+</head>
+<body>
+
+    <div class="video-container">
+        <video id="bg-video-1" class="bg-video" autoplay loop muted playsinline>
+            <source src="@Url.Content("~/imagenes/motorep.mp4")" type="video/mp4">
+        </video>
+        <video id="bg-video-2" class="bg-video" autoplay loop muted playsinline>
+            <source src="@Url.Content("~/imagenes/motorep2.mp4")" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <header class="header-brand transition-element delay-1" id="headerPrincipal">
+        <div class="logo-circulo">
+            <img src="@Url.Content("~/Imagenes/pyw.png")" alt="Logo">
+        </div>
+        <div class="brand-text">
+            Sistema web de gestión de repuestos<br>
+            <span>para PyW Motorepuestos</span>
+        </div>
+    </header>
+
+    <div id="contenedorFlotante" class="transition-element delay-2">
+        <div class="glow-efecto" id="efectoGlow"></div>
+
+        <div class="glass-card" id="tarjetaAuth">
+            <div class="bloqueo-overlay" id="bloqueoOverlay">
+                <i class="fas fa-lock lock-icon" id="iconoCandado"></i>
+                <h3 class="lock-text">Acceso Restringido</h3>
+                <p>Por seguridad, tu cuenta ha sido bloqueada temporalmente.</p>
+                <div class="lock-timer">00:<span id="lockTimer">15</span></div>
+            </div>
+
+            <div class="form-header transition-element delay-3">
+                <div class="header-icon">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <h2>¡Bienvenido a PyW!</h2>
+                <p>Ingresa al sistema verficando tus credenciales</p>
+            </div>
+
+            <div class="alerta-peligro" id="alertaIntentos">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>Credenciales incorrectas. Cuidado con los intentos.</span>
+            </div>
+
+            <form action="@Url.Content("~/Login/Index")" method="post" id="formLogin">
+                <div class="input-group transition-element delay-4">
+                    <i class="fas fa-envelope icon-left"></i>
+                    <input type="email" name="correo" id="emailInput" placeholder="Correo electrónico" required autocomplete="off">
+                </div>
+                <div class="input-group transition-element delay-4">
+                    <i class="fas fa-key icon-left"></i>
+                    <input type="password" name="clave" id="passwordInput" placeholder="Contraseña" required autocomplete="off">
+                    <i class="fas fa-eye toggle-password" id="togglePassword"></i>
+                </div>
+
+                <div class="form-options transition-element delay-5">
+                    <label>
+                        <input type="checkbox" name="recordarme"> Recordarme
+                    </label>
+                </div>
+
+                <button class="btn-auth transition-element delay-5" type="submit" id="btnSubmitLogin" style="transition-delay: 0.6s;">
+                    Iniciar Sesión <i class="fas fa-arrow-right-to-bracket"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="widget-reloj-container transition-element delay-5" style="transition-delay: 0.9s;">
+        <div class="calendario-panel" id="calendarioPanel">
+
+            <div class="cal-header">
+                <button class="cal-nav-btn" id="prevMes"><i class="fas fa-chevron-left"></i></button>
+                <div class="cal-mes-anio" id="btnToggleSelector">
+                    <span id="mesAnioDisplay">Cargando...</span> <i class="fas fa-chevron-down"></i>
+                </div>
+                <button class="cal-nav-btn" id="nextMes"><i class="fas fa-chevron-right"></i></button>
+            </div>
+
+            <div class="cal-vista-dias" id="vistaDias">
+                <div class="cal-dias-semana">
+                    <div>Do</div><div>Lu</div><div>Ma</div><div>Mi</div><div>Ju</div><div>Vi</div><div>Sa</div>
+                </div>
+                <div class="cal-grid" id="calendarioGrid">
+                </div>
+            </div>
+
+            <div class="cal-vista-selector" id="vistaSelector">
+                <div class="selector-header">Seleccionar Año:</div>
+                <div class="selector-anio">
+                    <button class="anio-btn" id="btnMenosAnio"><i class="fas fa-minus"></i></button>
+                    <input type="number" id="inputAnioRapido" class="anio-input" value="2026">
+                    <button class="anio-btn" id="btnMasAnio"><i class="fas fa-plus"></i></button>
+                </div>
+
+                <div class="selector-header" style="margin-top: 5px;">Seleccionar Mes:</div>
+                <div class="selector-meses" id="gridMesesRapido">
+                </div>
+
+                <button class="btn-aplicar-fecha" id="btnAplicarFecha">Aplicar Fecha</button>
+            </div>
+
+        </div>
+
+        <div class="reloj-btn" id="btnReloj">
+            <div>
+                <div class="hora-display" id="relojActual">00:00</div>
+                <div class="fecha-display" id="fechaActual">Cargando...</div>
+            </div>
+            <i class="far fa-calendar-alt fa-lg"></i>
+        </div>
+    </div>
+
+    <div class="footer-text transition-element" style="transition-delay: 0.8s;">
+        Todos los derechos reservados &copy; @DateTime.Now.Year |
+        <a href="https://www.facebook.com/palacioswilson2020/?_rdr" target="_blank">PyW Motorepuestos</a>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+
+    <script>
+        $(document).ready(function () {
+
+            // ==========================================
+            // 1. INICIALIZACIÓN UI Y ANIMACIONES BASE
+            // ==========================================
+            setTimeout(() => { $('.transition-element').addClass('show'); }, 100);
+
+            let estadoFlotante = true;
+            setInterval(() => {
+                $('#contenedorFlotante').css('transform', estadoFlotante ? 'translateY(-12px)' : 'translateY(0px)');
+                $('#efectoGlow').css('transform', estadoFlotante ? 'translate(-50%, -50%) scale(1.1)' : 'translate(-50%, -50%) scale(0.9)');
+                $('#efectoGlow').css('opacity', estadoFlotante ? '0.4' : '0.2');
+                estadoFlotante = !estadoFlotante;
+            }, 4000);
+
+            let videoActual = 1;
+            setInterval(() => {
+                if (videoActual === 1) {
+                    $('#bg-video-1').css('opacity', '0'); $('#bg-video-2').css('opacity', '0.6'); videoActual = 2;
+                } else {
+                    $('#bg-video-1').css('opacity', '0.6'); $('#bg-video-2').css('opacity', '0'); videoActual = 1;
+                }
+            }, 10000);
+
+            $('#togglePassword').click(function () {
+                const input = $('#passwordInput');
+                input.attr('type', input.attr('type') === 'password' ? 'text' : 'password');
+                $(this).toggleClass('fa-eye fa-eye-slash');
+            });
+
+            // ==========================================
+            // 2. LÓGICA DEL WIDGET RELOJ / CALENDARIO
+            // ==========================================
+            const meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+            const mesesCortos = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+
+            let fechaCal = new Date();
+            const fechaHoy = new Date();
+            let mesSeleccionadoTemp = fechaCal.getMonth();
+
+            function actualizarReloj() {
+                const ahora = new Date();
+                let horas = ahora.getHours();
+                let minutos = ahora.getMinutes();
+                let ampm = horas >= 12 ? 'PM' : 'AM';
+                horas = horas % 12;
+                horas = horas ? horas : 12;
+                minutos = minutos < 10 ? '0' + minutos : minutos;
+
+                $('#relojActual').text(`${horas}:${minutos} ${ampm}`);
+                $('#fechaActual').text(`${ahora.getDate()} ${meses[ahora.getMonth()]} ${ahora.getFullYear()}`);
+            }
+
+            setInterval(actualizarReloj, 1000);
+            actualizarReloj();
+
+            // Abrir/Cerrar panel principal
+            $('#btnReloj').click(function (e) {
+                e.stopPropagation();
+                $('#calendarioPanel').toggleClass('abierto');
+                if ($('#calendarioPanel').hasClass('abierto')) {
+                    cerrarSelectorRapido();
+                    generarCalendario(fechaCal.getMonth(), fechaCal.getFullYear());
+                }
+            });
+
+            $(document).click(function (e) {
+                if (!$(e.target).closest('.widget-reloj-container').length) {
+                    $('#calendarioPanel').removeClass('abierto');
+                }
+            });
+
+            $('#calendarioPanel').click(function (e) { e.stopPropagation(); });
+
+            function generarCalendario(mes, anio) {
+                const primerDia = new Date(anio, mes, 1).getDay();
+                const diasEnMes = new Date(anio, mes + 1, 0).getDate();
+
+                $('#mesAnioDisplay').text(`${meses[mes]} ${anio}`);
+
+                let gridHtml = '';
+                for (let i = 0; i < primerDia; i++) { gridHtml += `<div class="cal-dia vacio"></div>`; }
+
+                for (let i = 1; i <= diasEnMes; i++) {
+                    let esHoy = (i === fechaHoy.getDate() && mes === fechaHoy.getMonth() && anio === fechaHoy.getFullYear()) ? 'hoy' : '';
+                    gridHtml += `<div class="cal-dia ${esHoy}">${i}</div>`;
+                }
+
+                $('#calendarioGrid').html(gridHtml);
+
+                $('.cal-dia:not(.vacio)').click(function () {
+                    $(this).toggleClass('marcado');
+                });
+            }
+
+            // Navegación izquierda/derecha
+            $('#prevMes').click(function () {
+                fechaCal.setMonth(fechaCal.getMonth() - 1);
+                generarCalendario(fechaCal.getMonth(), fechaCal.getFullYear());
+            });
+
+            $('#nextMes').click(function () {
+                fechaCal.setMonth(fechaCal.getMonth() + 1);
+                generarCalendario(fechaCal.getMonth(), fechaCal.getFullYear());
+            });
+
+            // --- LÓGICA DEL SELECTOR RÁPIDO ---
+            let mesesHtml = '';
+            for (let i = 0; i < 12; i++) {
+                mesesHtml += `<button class="mes-btn" data-mes="${i}">${mesesCortos[i]}</button>`;
+            }
+            $('#gridMesesRapido').html(mesesHtml);
+
+            function abrirSelectorRapido() {
+                $('#btnToggleSelector').addClass('activo');
+                $('#vistaDias').hide();
+                $('#vistaSelector').css('display', 'flex'); // Cambia a display flex para que respete su tamaño
+
+                $('#inputAnioRapido').val(fechaCal.getFullYear());
+                mesSeleccionadoTemp = fechaCal.getMonth();
+                actualizarEstiloMesesRapido();
+            }
+
+            function cerrarSelectorRapido() {
+                $('#btnToggleSelector').removeClass('activo');
+                $('#vistaSelector').hide();
+                $('#vistaDias').show();
+            }
+
+            function aplicarFechaRapida() {
+                let nuevoAnio = parseInt($('#inputAnioRapido').val());
+                if (isNaN(nuevoAnio) || nuevoAnio < 1900) nuevoAnio = fechaHoy.getFullYear();
+
+                fechaCal.setFullYear(nuevoAnio);
+                fechaCal.setMonth(mesSeleccionadoTemp);
+
+                generarCalendario(fechaCal.getMonth(), fechaCal.getFullYear());
+                cerrarSelectorRapido();
+            }
+
+            // Si dan clic en el botón de toggle (la flechita ^), aplicar y cerrar
+            $('#btnToggleSelector').click(function () {
+                if ($(this).hasClass('activo')) {
+                    aplicarFechaRapida(); // Aplica los cambios si se cierra
+                } else {
+                    abrirSelectorRapido();
+                }
+            });
+
+            $('#btnMenosAnio').click(function () {
+                let a = parseInt($('#inputAnioRapido').val());
+                $('#inputAnioRapido').val(a - 1);
+            });
+            $('#btnMasAnio').click(function () {
+                let a = parseInt($('#inputAnioRapido').val());
+                $('#inputAnioRapido').val(a + 1);
+            });
+
+            function actualizarEstiloMesesRapido() {
+                $('.mes-btn').removeClass('seleccionado');
+                $(`.mes-btn[data-mes="${mesSeleccionadoTemp}"]`).addClass('seleccionado');
+            }
+
+            // Magia UX: Si eligen un mes, asume que ya terminaron y aplica automáticamente
+            $('.mes-btn').click(function () {
+                mesSeleccionadoTemp = parseInt($(this).attr('data-mes'));
+                actualizarEstiloMesesRapido();
+                aplicarFechaRapida();
+            });
+
+            // Botón de aplicar por si el usuario cambia el año pero no el mes
+            $('#btnAplicarFecha').click(function () {
+                aplicarFechaRapida();
+            });
+
+
+            // ==========================================
+            // 3. LÓGICA DE BLOQUEO POR INTENTOS
+            // ==========================================
+            const TIEMPO_BLOQUEO_SEG = 15;
+            const MAX_INTENTOS = 3;
+            let timerInterval; let heartbeatInterval;
+            let intentos = parseInt(sessionStorage.getItem('intentosPyW')) || 0;
+            let tiempoFinBloqueo = parseInt(sessionStorage.getItem('bloqueoFinPyW')) || 0;
+
+            function verificarEstadoBloqueo() {
+                const ahora = new Date().getTime();
+                if (tiempoFinBloqueo > ahora) {
+                    activarBloqueo(Math.ceil((tiempoFinBloqueo - ahora) / 1000));
+                }
+                else if (intentos >= MAX_INTENTOS) {
+                    tiempoFinBloqueo = ahora + (TIEMPO_BLOQUEO_SEG * 1000);
+                    sessionStorage.setItem('bloqueoFinPyW', tiempoFinBloqueo);
+                    activarBloqueo(TIEMPO_BLOQUEO_SEG);
+                }
+                else if (intentos === 2) {
+                    $('.input-group').addClass('input-error'); $('#alertaIntentos').slideDown(300).css('display', 'flex');
+                }
+                else if (intentos === 1) { $('.input-group').addClass('input-error'); }
+            }
+
+            function activarBloqueo(segundos) {
+                $('#emailInput, #passwordInput, #btnSubmitLogin').prop('disabled', true);
+                $('#bloqueoOverlay').addClass('activo'); $('#lockTimer').text(segundos);
+
+                let agrandar = true;
+                heartbeatInterval = setInterval(() => {
+                    $('#iconoCandado').css('transform', agrandar ? 'scale(1.2)' : 'scale(1)'); agrandar = !agrandar;
+                }, 500);
+
+                timerInterval = setInterval(function () {
+                    segundos--; $('#lockTimer').text(segundos);
+                    if (segundos <= 0) { clearInterval(timerInterval); clearInterval(heartbeatInterval); desbloquearUI(); }
+                }, 1000);
+            }
+
+            function desbloquearUI() {
+                intentos = 0; sessionStorage.setItem('intentosPyW', 0); sessionStorage.setItem('bloqueoFinPyW', 0);
+                $('#emailInput, #passwordInput, #btnSubmitLogin').prop('disabled', false);
+                $('#bloqueoOverlay').removeClass('activo'); $('#iconoCandado').css('transform', 'scale(1)');
+                $('.input-group').removeClass('input-error'); $('#alertaIntentos').slideUp(300);
+                $('#passwordInput').val(''); $('#emailInput').focus();
+            }
+
+            $('#emailInput, #passwordInput').on('input', function () {
+                $('.input-group').removeClass('input-error'); $('#alertaIntentos').slideUp(300);
+            });
+
+            $('#formLogin').on('submit', function () {
+                intentos++; sessionStorage.setItem('intentosPyW', intentos);
+            });
+
+            verificarEstadoBloqueo();
+        });
+    </script>
+</body>
+</html>
